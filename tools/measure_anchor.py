@@ -8,7 +8,7 @@ from lib.utils import clamp, run_app
 from lib.classes import Point, Rectangle, Bounds
 import lib.log as log
 
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 CTRL_MASK = 0x0004
 SHIFT_MASK = 0x0001

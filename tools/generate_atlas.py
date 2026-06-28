@@ -9,7 +9,7 @@ from lib.utils import run_app, save_to_dds
 from lib.classes import WriteLua, Point, Size, Rectangle, Bounds
 import lib.log as log
 
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 # 最小面积策略标识
 MIN_AREA = "min_area"

@@ -12,7 +12,7 @@ from lib.templates import (
 import lib.log as log
 
 # 设置日志记录
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 # 获取波次生成配置
 setting = config.setting["generate_waves"]

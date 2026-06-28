@@ -10,7 +10,7 @@ import lib.config as config
 from lib.utils import run_app
 import lib.log as log
 
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 
 class DragRenameApp:

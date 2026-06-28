@@ -8,7 +8,7 @@ from lib.utils import save_to_dds, run_app
 from lib.classes import Size
 import lib.log as log
 
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 
 class ImageProcessor:

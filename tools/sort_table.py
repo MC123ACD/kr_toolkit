@@ -5,7 +5,7 @@ from lib.classes import WriteLua
 import lib.log as log
 
 # 初始化日志系统
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 
 def process_table(file: str) -> tuple[dict, list]:

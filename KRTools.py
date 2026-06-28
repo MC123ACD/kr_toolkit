@@ -8,7 +8,7 @@ from lib.constants import BASIC_FONT
 from lib.tool_datas import tool_datas
 
 # 初始化日志系统，使用配置文件中的日志级别和日志文件路径
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 
 class MainApplication:

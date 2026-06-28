@@ -4,7 +4,7 @@ import tkinter as tk
 import lib.config as config
 import lib.log as log
 
-log = log.setup_logging()
+log = log.setup_logging(__name__)
 
 input_path = config.input_path
 output_path = config.output_path
