@@ -6,7 +6,7 @@ import tkinter as tk
 from tkinter import ttk, scrolledtext, messagebox, filedialog
 import lib.config as config
 from lib.utils import run_app, save_to_dds
-from lib.classes import WriteLua, Point, Size, Rectangle, Bounds
+from lib.classes import LuaWriter, Point, Size, Rectangle, Bounds
 import lib.log as log
 
 log = log.setup_logging(__name__)
@@ -364,11 +364,11 @@ def calculate_score(rect, strategy):
         float: 分数值，分数越小表示越优先选择
     """
     if strategy == MIN_AREA:
-        return rect.area()  # 使用面积作为评分
+        return rect.get_area()  # 使用面积作为评分
     elif strategy == SHOR_TSIDE:
         return min(rect.w, rect.h)  # 使用短边长度作为评分
     elif strategy == MAX_AREA:
-        return -rect.area()  # 使用面积作为评分
+        return -rect.get_area()  # 使用面积作为评分
 
     return 0
 
@@ -714,7 +714,7 @@ def write_atlas(images, result):
 
 
 def gen_lua_content(images, results):
-    writer = WriteLua()
+    writer = LuaWriter()
     a, start, end, dict_v, list_v = writer.get_helpers()
     a(0, "return {")
 

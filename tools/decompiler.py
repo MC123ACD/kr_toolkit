@@ -1,11 +1,10 @@
-import subprocess, subprocess
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from lib.utils import run_decompiler, run_app
 
-class LuaJITDecompiler:
 
-    def __init__(self, root):
+class LuaJITDecompiler:
+    def __init__(self: LuaJITDecompiler, root):
         self.root = root
         self.root.title("反编译")
         self.root.geometry("400x150")
@@ -43,7 +42,6 @@ class LuaJITDecompiler:
 
 def main(root=None):
     run_app(root, LuaJITDecompiler)
-
 
 
 if __name__ == "__main__":

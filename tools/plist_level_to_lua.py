@@ -1,6 +1,5 @@
 import re, traceback, math, plistlib
 import lib.config as config
-from lib.classes import WriteLua
 from lib.templates import (
     write_level_data_template,
     write_waves_data_template,

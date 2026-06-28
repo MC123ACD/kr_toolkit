@@ -1,7 +1,7 @@
 import traceback
 import lib.config as config
 from lib.utils import run_decompiler
-from lib.classes import WriteLua
+from lib.classes import LuaWriter
 import lib.log as log
 
 # 初始化日志系统
@@ -52,7 +52,7 @@ def process_table(file: str) -> tuple[dict, list]:
 
 def gen_lua_content(sorted_dict, sorted_list):
     # 创建Lua写入器实例
-    writer = WriteLua()
+    writer = LuaWriter()
     # 获取格式化函数
     a, start, end, dict_v, list_v = writer.get_helpers()
 
@@ -84,9 +84,6 @@ def write_lua_file(lua_file_path: str, sorted_dict: dict, sorted_list: list) -> 
 
     Returns:
         bool: 写入是否成功
-
-    Note:
-        使用自定义WriteLua工具确保正确的Lua格式和缩进
     """
     try:
         # 获取生成的Lua内容

@@ -1,6 +1,5 @@
 import re, traceback, plistlib, math
 import lib.config as config
-from lib.classes import WriteLua
 from lib.templates import write_common_animations_data_template, write_exos_animations_data_template
 import lib.log as log
 

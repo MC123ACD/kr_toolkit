@@ -2,13 +2,13 @@ from jinja2 import Template, Environment, FileSystemLoader
 from lib.utils import key_to_lua, value_to_lua
 
 # 正确配置环境
-env = Environment(
+env: Environment = Environment(
     loader=FileSystemLoader("lib"),  # 指定模板目录
 )
 env.globals["key_to_lua"] = key_to_lua
 env.globals["value_to_lua"] = value_to_lua
 
-write_waves_data_template = env.from_string(
+write_waves_data_template: Template = env.from_string(
     """return {
     cash = {{cash}},
     groups = {
@@ -48,8 +48,8 @@ write_waves_data_template = env.from_string(
 }"""
 )
 
-write_dove_criket_data_template = env.from_string(
-"""return {
+write_dove_criket_data_template: Template = env.from_string(
+    """return {
     on = true,
     cash = {{cash}},
     gold_base = {{cash}},
@@ -92,8 +92,8 @@ write_dove_criket_data_template = env.from_string(
 )
 
 
-write_spawners_data_template = env.from_string(
-"""return {
+write_spawners_data_template: Template = env.from_string(
+    """return {
     groups = {
         {%- for group in groups %}
         {{key_to_lua(group[0])}} = {
@@ -137,8 +137,8 @@ write_spawners_data_template = env.from_string(
 """
 )
 
-write_common_animations_data_template = env.from_string(
-"""return {
+write_common_animations_data_template: Template = env.from_string(
+    """return {
     {%- for name, anim_data in animations_data.items() %}
     {{name}} = {
         {%- if anim_data["is_layer"] %}
@@ -155,8 +155,8 @@ write_common_animations_data_template = env.from_string(
 }"""
 )
 
-write_exos_animations_data_template = env.from_string(
-"""return {
+write_exos_animations_data_template: Template = env.from_string(
+    """return {
     fps = {{fps}},
     partScaleCompensation = {{partScaleCompensation}},
     animations = {
@@ -204,8 +204,8 @@ write_exos_animations_data_template = env.from_string(
 }"""
 )
 
-write_level_data_template = env.from_string(
-"""return {
+write_level_data_template: Template = env.from_string(
+    """return {
     level_terrain_type = {{terrain_type}},
     locked_hero = false,
     max_upgrade_level = 5,
@@ -276,8 +276,8 @@ write_level_data_template = env.from_string(
 """
 )
 
-write_paths_data_template = env.from_string(
-"""return {
+write_paths_data_template: Template = env.from_string(
+    """return {
     active = {
         {%- for active in active_paths %}
         {{value_to_lua(active)}}{%- if not loop.last %},{% endif -%}
@@ -322,8 +322,8 @@ write_paths_data_template = env.from_string(
 }"""
 )
 
-write_grids_data_template = env.from_string(
-"""return {
+write_grids_data_template: Template = env.from_string(
+    """return {
     ox = {{ox}},
     oy = {{oy}},
     cell_size = {{cell_size}},
