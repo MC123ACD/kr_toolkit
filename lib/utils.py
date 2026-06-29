@@ -143,3 +143,21 @@ def is_simple_key(key: str) -> bool:
         return False
 
     return all(c.isalnum() or c == "_" for c in key)
+
+
+def center_window(window: tk.Toplevel | tk.Tk):
+    """
+    将窗口居中显示
+    """
+    window.update_idletasks()
+
+    window_width = window.winfo_width()
+    window_height = window.winfo_height()
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+    # 计算相对于父窗口中央的位置
+    x = (screen_width - window_width) // 2
+    y = (screen_height - window_height) // 2
+
+    # 设置窗口位置
+    window.geometry(f"{window_width}x{window_height}+{x}+{y}")

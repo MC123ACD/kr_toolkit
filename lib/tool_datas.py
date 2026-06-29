@@ -53,7 +53,7 @@ tool_datas: dict[str, ToolData] = {
         help="用途：将图集拆分为单张 PNG（根据 plist/lua 描述裁剪并恢复精灵位置）\n\n使用方法：\n1. 将 .plist（或图集 .lua 数据）与对应的图集图片（如 .png）放入 input 目录\n2. 点击“拆分图集”\n\n输入：input 目录内的 .plist/.lua 与对应图集图片\n输出：output/<图集名>/ 目录下的逐张 .png\n提示：是否删除临时 plist 可在“全局设置”中配置",
     ),
     "generate_atlas": ToolData(
-        name="合并图集",
+        name="生成图集",
         module=generate_atlas,
         has_gui=True,
         help="用途：将小图批量打包生成图集，并导出对应的 Lua 描述\n\n使用方法：\n1. 在 input 目录下创建若干子文件夹，每个子文件夹代表一个图集\n2. 将要合并的小图放入对应子文件夹\n3. 打开工具后配置输出格式/边框/间距/最大尺寸等参数\n4. 点击“开始生成”\n\n输入：input/<子文件夹>/ 内的图片\n输出：output 目录下的图集图片与同名 .lua 描述文件（格式与选项相关）",
