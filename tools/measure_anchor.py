@@ -6,9 +6,9 @@ from pathlib import Path
 import lib.config as config, time
 from lib.utils import clamp, run_app
 from lib.classes import Point, Rectangle, Bounds
-import lib.log as log
+from lib.log import setup_logger
 
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 CTRL_MASK = 0x0004
 SHIFT_MASK = 0x0001

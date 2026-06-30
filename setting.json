@@ -431,9 +431,6 @@
             }
         }
     },
-    "split_atlas": {
-        "delete_temporary_plist": true
-    },
     "generate_atlas": {
         "add_white_rect": true,
         "border": 3,

@@ -8,9 +8,9 @@ from pathlib import Path
 from PIL import Image, ImageTk  # 新增：用于生成缩略图
 import lib.config as config
 from lib.utils import run_app
-import lib.log as log
+from lib.log import setup_logger
 
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 
 class DragRenameApp:

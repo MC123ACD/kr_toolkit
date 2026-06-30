@@ -7,10 +7,10 @@ from lib.templates import (
     write_paths_data_template,
     write_grids_data_template,
 )
-import lib.log as log
+from lib.log import setup_logger
 
 # 设置日志记录
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 # 全局存储所有关卡的主要数据，键为关卡编号，值为该关卡的所有数据
 main_datas = {}

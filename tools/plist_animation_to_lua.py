@@ -1,10 +1,10 @@
 import re, traceback, plistlib, math
 import lib.config as config
 from lib.templates import write_common_animations_data_template, write_exos_animations_data_template
-import lib.log as log
+from lib.log import setup_logger
 
 # 设置日志记录，使用配置文件中的日志级别和日志文件路径
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 def matrix_to_transform_params(matrix):
     """

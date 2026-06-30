@@ -6,9 +6,9 @@ from tkinter import ttk
 import lib.config as config
 from lib.utils import save_to_dds, run_app
 from lib.classes import Size
-import lib.log as log
+from lib.log import setup_logger
 
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 
 class ImageProcessor:

@@ -2,10 +2,10 @@ import traceback
 import lib.config as config
 from lib.utils import run_decompiler
 from lib.classes import LuaWriter
-import lib.log as log
+from lib.log import setup_logger
 
 # 初始化日志系统
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 
 def process_table(file: str) -> tuple[dict, list]:

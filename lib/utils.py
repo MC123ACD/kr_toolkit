@@ -1,9 +1,9 @@
 import subprocess
 from pathlib import Path
 import tkinter as tk
-import lib.log as log
+from lib.log import setup_logger
 
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 
 def run_app(root, app) -> None:

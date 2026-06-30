@@ -3,12 +3,12 @@ import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from pathlib import Path
 from lib.utils import center_window
-import lib.log as log
+from lib.log import setup_logger
 import lib.config as config
 from lib.constants import BASIC_FONT
 from lib.tool_datas import tool_datas
 
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 
 class JsonEditorWidget(tk.Frame):

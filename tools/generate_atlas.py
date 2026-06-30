@@ -7,9 +7,9 @@ from tkinter import ttk, scrolledtext, messagebox, filedialog
 import lib.config as config
 from lib.utils import run_app, save_to_dds
 from lib.classes import LuaWriter, Point, Size, Rectangle, Bounds
-import lib.log as log
+from lib.log import setup_logger
 
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 # 最小面积策略标识
 MIN_AREA = "min_area"

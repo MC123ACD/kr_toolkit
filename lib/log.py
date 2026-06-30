@@ -11,12 +11,9 @@ FORMATTER: logging.Formatter = logging.Formatter(
 )
 
 
-def setup_logging(logger_name: str) -> logging.Logger:
+def setup_logger(logger_name: str) -> logging.Logger:
     """
     设置日志配置
-
-    Returns:
-        Logger对象
     """
     # 创建logger
     logger: logging.Logger = logging.getLogger(logger_name)

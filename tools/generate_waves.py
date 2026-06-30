@@ -9,10 +9,10 @@ from lib.templates import (
     write_waves_data_template,
     write_dove_criket_data_template,
 )
-import lib.log as log
+from lib.log import setup_logger
 
 # 设置日志记录
-log = log.setup_logging(__name__)
+log = setup_logger(__name__)
 
 # 获取波次生成配置
 setting = config.setting["generate_waves"]
