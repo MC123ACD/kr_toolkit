@@ -1,0 +1,39 @@
+return {
+	{%- for atlas_data in atlas_data_bundle.atlas_data_list %}
+	{%- for sprite in atlas_data.sprites %}
+	{{sprite.name}} = {
+		a_name = "{{atlas_data.filename}}",
+		a_size = {
+			{{atlas_data.size.width}},
+			{{atlas_data.size.height}}
+		},
+		size = {
+			{{sprite.original_size.width}},
+			{{sprite.original_size.height}}
+		},
+		f_quad = {
+			{{sprite.position.x}},
+			{{sprite.position.y}},
+			{{sprite.size.width}},
+			{{sprite.size.height}}
+		},
+		trim = {
+			{{sprite.trim_margins.left}},
+			{{sprite.trim_margins.top}},
+			{{sprite.trim_margins.right}},
+			{{sprite.trim_margins.bottom}}
+		},
+		rotated = {{"true" if sprite.rotated else "false"}},
+		{%- if sprite.sprite_aliases %}
+		alias = {
+			{%- for alias in sprite.sprite_aliases %}
+			"{{alias.name}}"{%- if not loop.last %},{% endif -%}
+			{%- endfor %}
+		}
+		{%- else %}
+		alias = {}
+		{%- endif %}
+	}{%- if not loop.last %},{% endif -%}
+	{%- endfor %}
+	{%- endfor %}
+}

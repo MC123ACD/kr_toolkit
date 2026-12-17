@@ -1,0 +1,9 @@
+zh_cn:
+  WINDOW_TITLE: "处理进度"
+  INFO_TEXT: "处理中，请稍后..."
+  CANCEL_BUTTON_TEXT: "取消"
+  CANCEL_BUTTON_TOOLTIP: "取消处理"
+  INFO_CANCELING_TEXT: "取消中..."
+  FINISHED_TEXT: "所有项目处理完毕"
+  CLOSE_BUTTON_TEXT: "关闭"
+  CLOSE_BUTTON_TOOLTIP: "关闭处理进度对话框"

@@ -1,0 +1,3 @@
+DragFileListWidget[state="drag_hover"] {
+    background-color: {{ theme.colors.accent_hover }};
+}

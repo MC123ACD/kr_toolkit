@@ -1,0 +1,31 @@
+{
+	{%- for atlas_data in atlas_data_bundle.atlas_data_list %}
+	"{{atlas_data.filename}}": {
+		{%- for sprite in atlas_data.sprites %}
+		{{sprite.relative_atlas_dir_path | string | tojson}}: {
+			"region": [
+				{{sprite.position.x}},
+				{{sprite.position.y}},
+				{{sprite.size.width}},
+				{{sprite.size.height}}
+			],
+			"margin": [
+				{{sprite.trim_margins.left}},
+				{{sprite.trim_margins.top}},
+				{{sprite.trim_margins.left + sprite.trim_margins.right}},
+				{{sprite.trim_margins.top + sprite.trim_margins.bottom}}
+			],
+			{%- if sprite.sprite_aliases %}
+			"aliases": [
+				{%- for alias in sprite.sprite_aliases %}
+				{{alias.relative_atlas_dir_path | string | tojson}}{%- if not loop.last %},{% endif -%}
+				{%- endfor %}
+			]
+			{%- else %}
+			"aliases": []
+			{%- endif %}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	}{%- if not loop.last %},{% endif -%}
+	{%- endfor %}
+}

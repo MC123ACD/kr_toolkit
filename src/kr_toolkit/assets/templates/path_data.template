@@ -1,0 +1,43 @@
+return {
+	active = {
+		{%- for active in active_paths %}
+		{{value_to_lua(active)}}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	connections = {},
+	paths = {
+		{%- for path in paths %}
+		{
+			{%- for subpath in path %}
+			{
+				{%- for point in subpath %}
+				{
+					x = {{point["x"]}},
+					y = {{point["y"]}}
+				}{%- if not loop.last %},{% endif -%}
+				{%- endfor %}
+			}{%- if not loop.last %},{% endif -%}
+			{%- endfor %}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	curves = {
+		{%- for curve in curves %}
+		{
+			nodes = {
+				{%- for node in curve["nodes"] %}
+				{
+					x = {{node["x"]}},
+					y = {{node["y"]}}
+				}{%- if not loop.last %},{% endif -%}
+				{%- endfor %}
+			},
+			widths = {
+				{%- for w in curve["widths"] %}
+				{{w}}{%- if not loop.last %},{% endif -%}
+				{%- endfor %}
+			}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	}
+}

@@ -1,0 +1,11 @@
+QLabel[status="error"] {
+	color: {{ theme.colors.critical }};
+}
+
+QLabel[status="success"] {
+	color: {{ theme.colors.success }};
+}
+
+QLabel[status="warning"] {
+	 color: {{ theme.colors.warning }};
+}

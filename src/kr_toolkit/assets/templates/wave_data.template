@@ -1,0 +1,33 @@
+return {
+	cash = {{cash}},
+	groups = {
+		{%- for wave in groups %}
+		{
+			interval = {{wave["interval"]}},
+			waves = {
+				{%- for sub_wave in wave["sub_waves"] %}
+				{
+					some_flying = {{ "true" if sub_wave["some_flying"] else "false" }},
+					delay = {{sub_wave["delay"]}},
+					path_index = {{sub_wave["path_index"]}},
+					spawns = {
+						{%- for spawn in sub_wave["spawns"] %}
+						{
+							creep = "{{spawn["creep"]}}",
+							creep_aux = "{{spawn["creep_aux"]}}",
+							interval = {{spawn["interval"]}},
+							max = {{spawn["max"]}},
+							max_same = {{spawn["max_same"]}},
+							fixed_sub_path = {{ 1 if spawn["subpath"] else 0 }},
+							path = {{spawn["subpath"]}},
+							interval_next = {{spawn["interval_next"]}}
+						}{%- if not loop.last %},{% endif -%}
+						{%- endfor %}
+					}
+				}{%- if not loop.last %},{% endif -%}
+				{%- endfor %}
+			}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	}
+}

@@ -1,0 +1,41 @@
+return {
+	groups = {
+		{%- for group in groups %}
+		{{key_to_lua(group[0])}} = {
+			{%- for i in group[1] %}
+			{{value_to_lua(i)}}{%- if not loop.last %},{% endif -%}
+			{%- endfor %}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	points = {
+		{%- for point in points %}
+		{
+			path = {{point["path"]}},
+			from = {
+				x = {{point["from_"]["x"]}},
+				y = {{point["from_"]["y"]}}
+			},
+			to = {
+				x = {{point["to"]["x"]}},
+				y = {{point["to"]["y"]}}
+			}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	waves = {
+		{
+			{%- for wave_idx, wave_data in waves.items() %}
+			{{key_to_lua(wave_idx)}} = {
+				{%- for entries in wave_data %}
+				{
+					{%- for entrie in entries %}
+					{{value_to_lua(entrie)}}{%- if not loop.last %},{% endif -%}
+					{%- endfor %}
+				}{%- if not loop.last %},{% endif -%}
+				{%- endfor %}
+			}{%- if not loop.last %},{% endif -%}
+			{%- endfor %}
+		}
+	}
+}

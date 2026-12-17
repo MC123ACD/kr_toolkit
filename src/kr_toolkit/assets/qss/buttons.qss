@@ -1,0 +1,17 @@
+QPushButton[accent="true"] {
+    background-color: {{ theme.colors.accent }};
+    color: {{ theme.colors.text_on_accent }};
+}
+
+QPushButton[accent="true"]:hover {
+    background-color: {{ theme.colors.accent_hover }};
+}
+
+QPushButton[accent="true"]:pressed {
+    background-color: {{ theme.colors.accent_pressed }};
+}
+
+QPushButton[flat="true"] {
+    background-color: rgba(0, 0, 0, 0);
+    border: none;
+}

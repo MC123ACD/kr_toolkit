@@ -1,0 +1,76 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "trae": {
+        "workspaceId": "e97432a228207752ad4d038cf5a129f4"
+    },
+    "settings": {
+        "files.exclude": {
+            "**/__pycache__": true,
+            ".venv": true,
+            ".git": true,
+        },
+        "python.testing.unittestArgs": [
+            "-v",
+            "-s",
+            "${workspaceFolder}/tests",
+            "-p",
+            "*_test.py"
+        ],
+        "python.testing.pytestEnabled": false,
+        "python.testing.unittestEnabled": true,
+        "isort.args": [
+            "--profile",
+            "black"
+        ],
+        "[python]": {
+            "editor.defaultFormatter": "ms-python.black-formatter",
+            "editor.formatOnSave": true,
+            "editor.codeActionsOnSave": {
+                "source.organizeImports": "explicit"
+            },
+        },
+        "python.analysis.diagnosticMode": "workspace",
+        "python.analysis.ignore": [
+            "**/*.qss",
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Debug Main",
+                "type": "debugpy",
+                "request": "launch",
+                "program": "${workspaceFolder}/src/kr_toolkit/main.py",
+                "cwd": "${workspaceFolder}",
+                "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+                "console": "integratedTerminal"
+            },
+            {
+                "name": "Debug Current File",
+                "type": "debugpy",
+                "request": "launch",
+                "program": "${file}",
+                "cwd": "${workspaceFolder}",
+                "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+                "console": "integratedTerminal"
+            },
+            
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.black-formatter",
+            "ms-python.vscode-pylance",
+            "ms-python.python",
+            "ms-python.debugpy",
+            "ms-python.isort",
+            "wizhut.uv-vscode",
+            "auxislabs.python-uv-toolkit"
+        ]
+    }
+}

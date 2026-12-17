@@ -1,0 +1,14 @@
+return {
+	ox = {{ox}},
+	oy = {{oy}},
+	cell_size = {{cell_size}},
+	grid = {
+		{%- for column in grid %}
+		{
+			{%- for row_d in column %}
+			{{row_d}}{%- if not loop.last %},{% endif -%}
+			{%- endfor %}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	}
+}

@@ -1,0 +1,7 @@
+DragFileLineEdit[state="drag_hover"] {
+    background-color: {{ theme.colors.accent_hover }};
+}
+
+QLabel[role="spin_prefix"] {
+    color: {{ theme.colors.text_secondary }};
+}

@@ -1,0 +1,68 @@
+return {
+	level_terrain_type = {{terrain_type}},
+	locked_hero = false,
+	max_upgrade_level = 5,
+	custom_start_pos = {
+		zoom = 1.3,
+		pos = {
+			x = 512,
+			y = 384
+		}
+	},
+	level_mode_overrides = {},
+	custom_spawn_pos = {
+		{%- for position in hero_positions %}
+		{
+			pos = {
+				x = {{position.get("x", 0)}},
+				y = {{position.get("y", 0)}}
+			}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	entities_list = {
+		{%- for entity in entities_list %}
+		{
+			{%- for key, value in entity.items() %}
+			{%- if value is mapping %}
+			{{key_to_lua(key)}} = {
+				x = {{value.get("x", 0)}},
+				y = {{value.get("y", 0)}}
+			}{%- if not loop.last %},{% endif -%}
+			{%- else %}
+			{{key_to_lua(key)}} = {{value_to_lua(value)}}{%- if not loop.last %},{% endif -%}
+			{% endif -%}
+			{%- endfor %}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	nav_mesh = {
+		{%- for mesh in nav_mesh %}
+		{
+			{%- for v in mesh %}
+			{{v}}{%- if not loop.last %},{% endif -%}
+			{%- endfor %}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	{%- if invalid_path_ranges %}
+	invalid_path_ranges = {
+		{%- for invalid_range in invalid_path_ranges %}
+		{
+			from = {{invalid_range["from_"]}},
+			to = {{invalid_range["to"]}},
+			path_id = {{invalid_range["path_id"]}}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	{%- else %}
+	invalid_path_ranges = {},
+	{% endif -%}
+	required_exoskeletons = {},
+	required_sounds = {},
+	required_textures = {
+		{%- for texture in required_textures %}
+		"{{texture}}"{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	}
+}

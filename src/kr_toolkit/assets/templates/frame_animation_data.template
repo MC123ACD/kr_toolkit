@@ -1,0 +1,18 @@
+return {
+	{%- for name, animation_data in animation_entries.items() %}
+	{{name}} = {
+		prefix = "{{animation_data["prefix"]}}",
+		to = {{animation_data["to"]}},
+		from = {{animation_data["from_"]}}
+	}{%- if layer_animation_entries or not loop.last %},{% endif -%}
+	{%- endfor %}
+	{%- for name, animation_data in layer_animation_entries.items() %}
+	{{name}} = {
+		layer_prefix = "{{animation_data["layer_prefix"]}}",
+		layer_to = {{animation_data["layer_to"]}},
+		layer_from = {{animation_data["layer_from"]}},
+		to = {{animation_data["to"]}},
+		from = {{animation_data["from_"]}}
+	}{%- if not loop.last %},{% endif -%}
+	{%- endfor %}
+}

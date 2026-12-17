@@ -1,0 +1,13 @@
+zh_cn:
+  WINDOW_TITLE: "图像测量器"
+  OPEN_IMAGE: "打开图像"
+  OPEN_IMAGE_TOOLTIP: "打开图像"
+  ANCHOR: "锚点"
+  ANCHOR_RELATIVE: "相对锚点"
+  ANCHOR_PERCENT: "百分比锚点"
+  RECT: "矩形"
+  RECT_RELATIVE: "相对矩形"
+  RECT_ALIGNMENT_TO_EDGES: "矩形对齐到边界"
+  STATUS_BAR_READY: "就绪"
+  SELECT_IMAGE: "选择图像"
+  ALREADY_OPENED_IMAGE: "已打开图像 {image_path}"

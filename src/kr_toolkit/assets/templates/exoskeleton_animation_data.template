@@ -1,0 +1,46 @@
+return {
+	fps = {{fps}},
+	partScaleCompensation = {{partScaleCompensation}},
+	animations = {
+		{%- for animation in animations %}
+		{
+			name = "{{animation["name"]}}",
+			frames = {
+				{%- for frame in animation["frames"] %}
+				{
+					parts = {
+						{%- for part in frame["parts"] %}
+						{
+							name = "{{part["name"]}}",
+							{%- if part.get("alpha") %}
+							alpha = {{part["alpha"]}},
+							{%- endif %}
+							{%- set xform = part["xform"] %}
+							xform = {
+								sx = {{xform["sx"]}},
+								sy = {{xform["sy"]}},
+								kx = {{xform["kx"]}},
+								ky = {{xform["ky"]}},
+								x = {{xform["x"]}},
+								y = {{xform["y"]}},
+								r = {{xform["r"]}}
+							}
+						}{%- if not loop.last %},{% endif -%}
+						{%- endfor %}
+					}
+				}{%- if not loop.last %},{% endif -%}
+				{%- endfor %}
+			}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	},
+	parts = {
+		{%- for name, part in parts.items() %}
+		{{name}} = {
+			name = "{{part["name"]}}",
+			offsetX = {{part["offset_x"]}},
+			offsetY = {{part["offset_y"]}}
+		}{%- if not loop.last %},{% endif -%}
+		{%- endfor %}
+	}
+}
